@@ -8,7 +8,9 @@ verifica_dns() {
     local ip_gasit
     ip_gasit=$(nslookup "$hostname" "$dns_server" 2>/dev/null | awk '/^Address: / { print $2 }' | tail -n 1)
 
-    if [ "$ip_gasit" = "$ip_asteptat" ]; then
+    if [[ -z "$ip_dns" ]]; then
+        echo "[EROARE] Nu s-a putut rezolva $host folosind DNS-ul $dns_server"
+    elif [ "$ip_gasit" = "$ip_asteptat" ]; then
         echo "[SUCCES] $hostname -> $ip_asteptat validat prin DNS $dns_server"
         return 0
     else
@@ -23,3 +25,5 @@ while read -r ip host rest; do
         verifica_dns "$host" "$ip" "8.8.8.8"
     fi
 done < /etc/hosts
+
+
