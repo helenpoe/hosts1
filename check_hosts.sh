@@ -18,7 +18,7 @@ verifica_dns() {
 }
 
 while read -r ip host rest; do
-    [[ -z "$ip" || "$ip" =~ ^# || "$host" == "localhost" ]] && continue
+    [[ -z "$ip" || "$ip" =~ ^"#" || "$host" == "localhost" ]] && continue
     if [[ "$ip" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
         verifica_dns "$host" "$ip" "8.8.8.8"
     fi
